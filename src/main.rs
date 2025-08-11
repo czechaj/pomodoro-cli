@@ -39,18 +39,22 @@ struct Args {
 fn main() -> io::Result<()> {
     let args = Args::parse();
 
+    let long_break_after = args.cycles / 2;
+
     for i in 1..=args.cycles {
         println!("\n🍅 Pomodoro #{i}/{}", args.cycles);
         if !run_timer(args.work, "Work")? {
             break;
         }
 
-        if i < args.cycles {
-            if !run_timer(args.short, "Short Break")? {
+        if i == long_break_after && i != args.cycles {
+            // Long break at the middle
+            if !run_timer(args.long, "Long Break")? {
                 break;
             }
-        } else {
-            if !run_timer(args.long, "Long Break")? {
+        } else if i < args.cycles {
+            // Short break otherwise
+            if !run_timer(args.short, "Short Break")? {
                 break;
             }
         }
